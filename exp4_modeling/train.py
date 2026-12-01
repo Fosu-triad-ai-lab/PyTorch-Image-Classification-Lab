@@ -9,12 +9,14 @@ import csv
 import json
 import random
 import time
+import types
 from datetime import datetime
 from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 import torchvision
 from torchvision import models
 
@@ -26,6 +28,7 @@ LOG_DIR = ROOT / "logs"
 CKPT_DIR = ROOT / "checkpoints"
 
 ARCH_CHOICES = ["resnet18", "resnet34", "vit_b_16"]
+VIT_DEFAULT_WIDTH = 1024  # ViT 在 1600 宽下算力不可接受，默认缩到 1024
 
 
 def set_seed(seed):
@@ -37,8 +40,37 @@ def set_seed(seed):
     torch.backends.cudnn.benchmark = False
 
 
-def build_model(arch, freeze_backbone=False):
-    """构造多标签模型；freeze_backbone 时只训练最后的分类头。"""
+def _adapt_vit_resolution(net, h, w, patch=16):
+    """把 ViT 的 14x14 位置编码双三次插值到 (h//16, w//16)，并放开方形输入限制。
+
+    torchvision 的 ViT 只接受 224x224，这个补丁是社区标准做法（timm 同款）。
+    """
+    pe = net.encoder.pos_embedding.detach()
+    dim = pe.shape[-1]
+    cls_token, grid = pe[:, :1], pe[:, 1:]
+    g = int(round(grid.shape[1] ** 0.5))
+    grid = grid.reshape(1, g, g, dim).permute(0, 3, 1, 2)
+    grid = F.interpolate(grid, size=(h // patch, w // patch),
+                         mode="bicubic", align_corners=False)
+    grid = grid.permute(0, 2, 3, 1).reshape(1, -1, dim)
+    net.encoder.pos_embedding = nn.Parameter(torch.cat([cls_token, grid], dim=1))
+
+    def _process_input(self, x):
+        n, c, hh, ww = x.shape
+        p = self.patch_size
+        torch._assert(hh % p == 0 and ww % p == 0, "输入高宽需为 patch 的倍数")
+        x = self.conv_proj(x)                 # (n, dim, nh, nw)
+        x = x.flatten(2)                      # (n, dim, nh*nw)
+        return x.permute(0, 2, 1)             # (n, nh*nw, dim)
+
+    net._process_input = types.MethodType(_process_input, net)
+
+
+def build_model(arch, freeze_backbone=False, img_width=None):
+    """构造多标签模型；freeze_backbone 时只训练最后的分类头。
+
+    ViT 需要 img_width 来确定位置编码插值后的网格大小（高固定 256）。
+    """
     if arch == "resnet18":
         net = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1)
         head_name, in_dim = "fc", net.fc.in_features
@@ -47,6 +79,7 @@ def build_model(arch, freeze_backbone=False):
         head_name, in_dim = "fc", net.fc.in_features
     elif arch == "vit_b_16":
         net = models.vit_b_16(weights=models.ViT_B_16_Weights.IMAGENET1K_V1)
+        _adapt_vit_resolution(net, 256, img_width or VIT_DEFAULT_WIDTH)
         head_name, in_dim = "heads", net.heads.head.in_features
     else:
         raise ValueError(f"不支持的模型: {arch}")
@@ -121,7 +154,7 @@ def main():
     FIG_DIR.mkdir(exist_ok=True)
     CKPT_DIR.mkdir(exist_ok=True)
 
-    img_width = args.img_width or None
+    img_width = args.img_width or (VIT_DEFAULT_WIDTH if args.arch == "vit_b_16" else None)
     train_loader, val_loader, _, (train_samples, val_samples, _) = make_loaders(
         batch_size=args.batch_size, num_workers=args.num_workers, img_width=img_width)
 
@@ -132,7 +165,7 @@ def main():
     pos_weight_np = np.where(pos > 0, neg / np.maximum(pos, 1), 1.0).astype(np.float32)
     pos_weight = None if args.no_pos_weight else torch.tensor(pos_weight_np, device=device)
 
-    net = build_model(args.arch, args.freeze_backbone).to(device)
+    net = build_model(args.arch, args.freeze_backbone, img_width).to(device)
     criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
     val_criterion = nn.BCEWithLogitsLoss()
     optimizer = torch.optim.Adam(

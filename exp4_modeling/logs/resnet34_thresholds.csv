@@ -1,0 +1,5 @@
+class,threshold,val_precision,val_recall,val_f1
+class1,0.73,0.4306,0.7500,0.5471
+class2,0.92,0.5000,0.3784,0.4308
+class3,0.42,0.7974,0.8444,0.8202
+class4,0.91,0.5986,0.7213,0.6543

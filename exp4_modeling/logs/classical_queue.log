@@ -1,0 +1,25 @@
+/home/asus_gx10/venvs/cnn/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/asus_gx10/venvs/cnn/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/asus_gx10/venvs/cnn/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+/home/asus_gx10/venvs/cnn/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=1', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+命中特征缓存 /home/asus_gx10/cnn/lucky/lab/exp4_modeling/data/classical_features.npz
+传统方法对照组（Otsu + 形态学/统计特征 + 逻辑回归）
+特征维度: 19 | 训练组数: 4 个逐类 LR | 拟合耗时: 3.2 秒
+验证集 macro-F1（搜索阈值）: 0.4494
+逐类阈值:
+  class1: thr=0.76  P=0.3141 R=0.4083 F1=0.3551
+  class2: thr=0.85  P=0.2451 R=0.6757 F1=0.3597
+  class3: thr=0.44  P=0.6185 R=0.7892 F1=0.6935
+  class4: thr=0.75  P=0.3260 R=0.4836 F1=0.3894
+测试集（仅评估一次）: macro-F1=0.4547 micro-F1=0.5761 exact-match acc=0.5538
+有无缺陷判定: acc=0.7379 F1=0.7702
+测试集每类:
+  class1: P=0.3371 R=0.4307 F1=0.3782 (正样本 137)
+  class2: P=0.2443 R=0.7442 F1=0.3678 (正样本 43)
+  class3: P=0.5910 R=0.7336 F1=0.6546 (正样本 792)
+  class4: P=0.3901 R=0.4508 F1=0.4183 (正样本 122)
+结果已保存: logs/classical_test.txt, figures/classical_confusion.png

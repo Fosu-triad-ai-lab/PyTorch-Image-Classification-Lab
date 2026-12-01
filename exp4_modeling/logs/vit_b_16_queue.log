@@ -1,0 +1,14 @@
+运行 vit_b_16 | vit_b_16 | img_width=1024 | batch=16 | epochs=10 | device=cuda
+train=8798 val=1885 pos_weight=[12.75, 51.68000030517578, 1.4700000286102295, 14.800000190734863]
+epoch   1/10 | train_loss 1.2035 | val_loss 0.6185 | macro_f1 0.2215 | [0.073 0.076 0.594 0.143] | 258.3s
+epoch   2/10 | train_loss 1.1283 | val_loss 0.6950 | macro_f1 0.2431 | [0.135 0.104 0.598 0.136] | 256.9s
+epoch   3/10 | train_loss 1.0890 | val_loss 0.6245 | macro_f1 0.2540 | [0.124 0.143 0.575 0.174] | 257.2s
+epoch   4/10 | train_loss 1.0617 | val_loss 0.6289 | macro_f1 0.2105 | [0.128 0.132 0.380 0.202] | 257.3s
+epoch   5/10 | train_loss 1.0398 | val_loss 0.6247 | macro_f1 0.2092 | [0.158 0.141 0.389 0.149] | 257.0s
+epoch   6/10 | train_loss 0.9927 | val_loss 0.5917 | macro_f1 0.2411 | [0.175 0.144 0.433 0.213] | 256.7s
+epoch   7/10 | train_loss 0.9608 | val_loss 0.5650 | macro_f1 0.2616 | [0.153 0.132 0.561 0.201] | 256.9s
+epoch   8/10 | train_loss 0.9204 | val_loss 0.5426 | macro_f1 0.2404 | [0.181 0.143 0.356 0.281] | 257.1s
+epoch   9/10 | train_loss 0.8868 | val_loss 0.5366 | macro_f1 0.2876 | [0.208 0.150 0.562 0.230] | 256.6s
+epoch  10/10 | train_loss 0.8553 | val_loss 0.5523 | macro_f1 0.2898 | [0.206 0.155 0.575 0.223] | 256.9s
+最优 epoch 10，val macro-F1 0.2898；总耗时 42.9 分钟
+曲线已保存到 /home/asus_gx10/cnn/lucky/lab/exp4_modeling/figures/vit_b_16_curves.png

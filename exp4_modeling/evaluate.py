@@ -107,7 +107,7 @@ def main():
     from data import make_loaders
     _, val_loader, test_loader, (_, val_samples, test_samples) = make_loaders(
         batch_size=args.batch_size, num_workers=args.num_workers, img_width=img_width)
-    net = build_model(cfg["args"]["arch"]).to(device)
+    net = build_model(cfg["args"]["arch"], img_width=img_width).to(device)
     net.load_state_dict(ckpt["model_state"])
     net.eval()
 

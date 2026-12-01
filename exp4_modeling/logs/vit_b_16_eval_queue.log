@@ -1,0 +1,30 @@
+模型: /home/asus_gx10/cnn/lucky/lab/exp4_modeling/checkpoints/vit_b_16.pth
+结构: vit_b_16 | img_width: 1024 | 最优 epoch: 10 | 选择指标 val macro-F1@0.5: 0.2898
+验证集:
+  macro-F1@0.5: 0.2897 | macro-F1@搜索阈值: 0.3937
+逐类阈值搜索结果（验证集）:
+  class1: thr=0.70  P=0.1916 R=0.6083 F1=0.2914
+  class2: thr=0.85  P=0.2464 R=0.4595 F1=0.3208
+  class3: thr=0.30  P=0.4854 R=0.8984 F1=0.6303
+  class4: thr=0.79  P=0.2690 R=0.4344 F1=0.3323
+阈值灵敏度（全体阈值平移，验证集 macro-F1）:
+  平移 -0.10: macro-F1 0.3428
+  平移 -0.05: macro-F1 0.3654
+  平移 +0.05: macro-F1 0.3615
+  平移 +0.10: macro-F1 0.2180
+
+test 集评估（阈值来自验证集搜索，仅评估一次）:
+  样本数: 1885
+  macro-F1: 0.3884 | micro-F1: 0.5256 | exact-match acc: 0.4005
+  有无缺陷判定: acc=0.6615 F1=0.7432
+  每类指标:
+    class1: P=0.1865 R=0.5839 F1=0.2827 (正样本 137)
+    class2: P=0.2667 R=0.4651 F1=0.3390 (正样本 43)
+    class3: P=0.4841 R=0.8864 F1=0.6262 (正样本 792)
+    class4: P=0.2570 R=0.3770 F1=0.3056 (正样本 122)
+  每类混淆（TP/FP/FN/TN）:
+    class1: TP=80 FP=349 FN=57 TN=1399
+    class2: TP=20 FP=55 FN=23 TN=1787
+    class3: TP=702 FP=748 FN=90 TN=345
+    class4: TP=46 FP=133 FN=76 TN=1630
+图表已保存到 /home/asus_gx10/cnn/lucky/lab/exp4_modeling/figures，报告在 /home/asus_gx10/cnn/lucky/lab/exp4_modeling/logs/vit_b_16_test.txt

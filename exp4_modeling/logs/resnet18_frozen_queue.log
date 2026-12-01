@@ -1,0 +1,19 @@
+运行 resnet18_frozen | resnet18 | img_width=1600 | batch=32 | epochs=15 | device=cuda
+train=8798 val=1885 pos_weight=[12.75, 51.68000030517578, 1.4700000286102295, 14.800000190734863]
+epoch   1/15 | train_loss 0.9977 | val_loss 0.4792 | macro_f1 0.3824 | [0.312 0.141 0.747 0.329] | 40.7s
+epoch   2/15 | train_loss 0.8350 | val_loss 0.5596 | macro_f1 0.3662 | [0.318 0.159 0.771 0.217] | 37.5s
+epoch   3/15 | train_loss 0.7669 | val_loss 0.4800 | macro_f1 0.3963 | [0.369 0.183 0.784 0.249] | 38.2s
+epoch   4/15 | train_loss 0.7112 | val_loss 0.4670 | macro_f1 0.3915 | [0.313 0.159 0.763 0.331] | 38.0s
+epoch   5/15 | train_loss 0.6984 | val_loss 0.4725 | macro_f1 0.3992 | [0.349 0.194 0.793 0.260] | 37.8s
+epoch   6/15 | train_loss 0.6749 | val_loss 0.3825 | macro_f1 0.4359 | [0.308 0.204 0.794 0.437] | 37.8s
+epoch   7/15 | train_loss 0.6626 | val_loss 0.4639 | macro_f1 0.4054 | [0.338 0.198 0.800 0.285] | 37.9s
+epoch   8/15 | train_loss 0.6562 | val_loss 0.4550 | macro_f1 0.4058 | [0.328 0.173 0.797 0.325] | 38.1s
+epoch   9/15 | train_loss 0.6300 | val_loss 0.4287 | macro_f1 0.4185 | [0.330 0.170 0.803 0.371] | 38.2s
+epoch  10/15 | train_loss 0.6337 | val_loss 0.4305 | macro_f1 0.4156 | [0.341 0.199 0.801 0.321] | 38.5s
+epoch  11/15 | train_loss 0.6252 | val_loss 0.4386 | macro_f1 0.4146 | [0.344 0.188 0.802 0.324] | 38.6s
+epoch  12/15 | train_loss 0.6144 | val_loss 0.4393 | macro_f1 0.4136 | [0.347 0.176 0.806 0.326] | 38.0s
+epoch  13/15 | train_loss 0.6170 | val_loss 0.4104 | macro_f1 0.4242 | [0.338 0.197 0.805 0.357] | 37.8s
+epoch  14/15 | train_loss 0.6160 | val_loss 0.4127 | macro_f1 0.4211 | [0.347 0.206 0.805 0.326] | 37.9s
+epoch  15/15 | train_loss 0.6100 | val_loss 0.4212 | macro_f1 0.4167 | [0.333 0.202 0.801 0.330] | 38.0s
+最优 epoch 6，val macro-F1 0.4359；总耗时 9.6 分钟
+曲线已保存到 /home/asus_gx10/cnn/lucky/lab/exp4_modeling/figures/resnet18_frozen_curves.png

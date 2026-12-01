@@ -1,0 +1,38 @@
+{
+ "run_name": "resnet34",
+ "args": {
+  "arch": "resnet34",
+  "freeze_backbone": false,
+  "epochs": 15,
+  "batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "img_width": 0,
+  "num_workers": 8,
+  "seed": 42,
+  "device": "auto",
+  "no_amp": false,
+  "no_pos_weight": false,
+  "max_train_batches": 0,
+  "run_name": ""
+ },
+ "device": "cuda",
+ "pos_weight": [
+  12.746874809265137,
+  51.68263626098633,
+  1.4706543684005737,
+  14.795331954956055
+ ],
+ "class_names": [
+  "class1",
+  "class2",
+  "class3",
+  "class4"
+ ],
+ "n_train": 8798,
+ "n_val": 1885,
+ "python": "3.12.3",
+ "torch": "2.14.1+cu130",
+ "torchvision": "0.29.1+cu130",
+ "created_at": "2026-12-01T22:22:55"
+}

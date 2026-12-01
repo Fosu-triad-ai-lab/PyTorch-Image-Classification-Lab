@@ -1,0 +1,29 @@
+模型: /home/asus_gx10/cnn/lucky/lab/exp4_modeling/checkpoints/resnet34.pth
+结构: resnet34 | img_width: 1600 | 最优 epoch: 14 | 选择指标 val macro-F1@0.5: 0.4880
+验证集:
+  macro-F1@0.5: 0.4880 | macro-F1@搜索阈值: 0.6131
+逐类阈值搜索结果（验证集）:
+  class1: thr=0.73  P=0.4306 R=0.7500 F1=0.5471
+  class2: thr=0.92  P=0.5000 R=0.3784 F1=0.4308
+  class3: thr=0.42  P=0.7974 R=0.8444 F1=0.8202
+  class4: thr=0.91  P=0.5986 R=0.7213 F1=0.6543
+阈值灵敏度（全体阈值平移，验证集 macro-F1）:
+  平移 -0.10: macro-F1 0.5582
+  平移 -0.05: macro-F1 0.5716
+  平移 +0.05: macro-F1 0.4924
+  平移 +0.10: macro-F1 0.4305
+
+test 集评估（阈值来自验证集搜索，仅评估一次）:
+  样本数: 1885
+  macro-F1: 0.5921 | micro-F1: 0.7277 | exact-match acc: 0.7220
+  有无缺陷判定: acc=0.8546 F1=0.8671
+  每类指标:
+    class1: P=0.4526 R=0.7664 F1=0.5691 (正样本 137)
+    class2: P=0.4194 R=0.3023 F1=0.3514 (正样本 43)
+    class3: P=0.7669 R=0.8182 F1=0.7917 (正样本 792)
+    class4: P=0.6204 R=0.6967 F1=0.6564 (正样本 122)
+  每类混淆（TP/FP/FN/TN）:
+    class1: TP=105 FP=127 FN=32 TN=1621
+    class2: TP=13 FP=18 FN=30 TN=1824
+    class3: TP=648 FP=197 FN=144 TN=896
+    class4: TP=85 FP=52 FN=37 TN=1711
