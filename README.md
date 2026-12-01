@@ -13,7 +13,7 @@ PyTorch-Image-Classification-Lab/
 ├─ README.md                     # 本文件：结构索引 + 使用约定
 ├─ AGENTS.md                     # 给 AI 助手的工作规则
 ├─ .gitignore                    # 不提交的数据、权重、密钥
-├─ docs/                         # 课程资料、项目规范、节点说明、复刻指南、答辩复习、三份实验报告（md 初稿 + docx/PDF 正式版）
+├─ docs/                         # 课程资料、项目规范、节点说明、复刻指南、答辩复习、四份实验报告（md 初稿 + docx/PDF 正式版）、md2docx 排版脚本
 ├─ exp1_image_classification/    # 实验1：CIFAR-10 图像分类
 ├─ exp2_text_sentiment/          # 实验2：IMDB 文本情感分类
 └─ exp3_image_text_retrieval/    # 实验3：Flickr8k 图文检索
@@ -40,6 +40,9 @@ PyTorch-Image-Classification-Lab/
 | `docs/实验2报告.md` | 实验2 报告、词向量对比、噪声实验、错例分析 | 写/改报告时 |
 | `docs/实验3报告.md` | 实验3 报告、对比实验、检索误差分析 | 写/改报告时 |
 | `docs/实验1～3报告.docx / .pdf` | 三份报告的正式排版版（封面 + 目录 + 正文），数字与 md 版一致 | 上交、打印、查报告时 |
+| `docs/实验4建模论文.md` | 实验4 数模论文（初稿推进中，数字以 exp4_modeling/logs 为准） | 写/改实验4论文时 |
+| `docs/实验4答辩须知.md` | 实验4 概念题、为什么题、必背数字、自查清单 | 实验4 答辩前 |
+| `docs/md2docx.py` | md → docx/PDF 排版脚本（封面/目录页码/页脚），用于生成正式版报告 | 生成或重排报告时 |
 | `.gitignore` | 哪些文件不进 Git | 提交前 |
 
 ## 实验文件夹的标准结构（建好后）
