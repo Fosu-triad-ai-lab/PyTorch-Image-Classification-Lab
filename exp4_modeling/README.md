@@ -1,8 +1,8 @@
 # 实验4：基于图像数据的产品缺陷预测建模
 
-> 状态：**方案已定，代码未开始**（2026-11-22 立项）。
+> 状态：**代码已建，对比实验运行中**（2026-12-01 夜，tmux 队列跑完自动落盘）。
 > 大纲：面向数学建模竞赛的 AI 建模与求解实战，12 学时，3 人组，综合性。
-> 本 README 是选题方案与分工记录；数据到位后按「文件说明」逐步补全代码和运行命令。
+> 结果数字以 `logs/`、`figures/` 为准，跑完后回填本文「结果记录」。
 
 ## 一、选题
 
@@ -10,33 +10,44 @@
 
 选用 **Severstal 钢板表面缺陷数据集**（Kaggle 2019 真实工业赛题）：
 
-- 训练集 12950 张钢板灰度图（256×1600），其中约 6:1 为无缺陷:有缺陷；4 类缺陷（SeqNo 1～4）带像素级 RLE 标注；官方 test 集 1800 张**无标签**。
-- 下载走 hf-mirror 镜像（节点可直连）：`Voxel51/severstal_steel_defects`，下载方法见下文「数据获取」。
-- 选它的理由：镜像直接可得（不依赖网盘/GitHub）；数据量适中，GB10 上训练极快；真实工业背景，缺陷分布极不平衡，正好引入数模味道的处理手段；可完全复用实验1 的训练/评估代码框架。
+- 官方训练集 **12568 张**钢板图（1600×256×3 JPG），其中**有缺陷 6666 张、无缺陷 5902 张**；
+  缺陷分 4 类（ClassId 1～4），`train.csv` 为逐类 RLE 标注（7095 行，一张图可含多类多行）。
+- 每类正样本数：class1 **897**、class2 **247**、class3 **5150**、class4 **801**——
+  逐类极不平衡（class3 是 class2 的 20 倍），是数模处理手段的主要落点。
+- 官方测试集 **5506 张无标注**，不参与建模（数据审计结论见 `python data.py --eda` 输出）。
+- 选它的理由：hf-mirror 上可直接整包下载（不依赖网盘）；数据量适中，GB10 上训练极快；
+  真实工业背景、缺陷分布极不平衡；可完全复用实验1 的训练/评估代码框架。
 
 备选数据集（若 Severstal 下载或使用遇阻）：NEU-DET（东北大学钢材缺陷，1800 张 6 类，需本机下载后 scp 传节点）、DefectSpectrum（hf-mirror 可得）。
 
 ## 二、模型假设（数模论文素材，先记录在此）
 
-1. 官方 test 集无标签，无法计算指标 → 从 12950 张带标注图内部按 **7 : 1.5 : 1.5** 划分 train/val/test（固定种子 42），test 仅最终评估一次。
+1. 官方 test 集无标签，无法计算指标 → 从 12568 张带标注图内部按 **7 : 1.5 : 1.5** 划分
+   train/val/test（固定种子 42：8798 / 1885 / 1885），test 仅最终评估一次。
 2. 一张图可能同时含多类缺陷 → 按**多标签分类**建模，输出层 Sigmoid + 二元交叉熵（BCE），而非 Softmax。
-3. 类别不平衡（无缺陷图约占 6/7）→ 训练时按类别频率加权 BCE 损失，并在论文中给出损失函数的数学表达。
-4. 判定"该图含第 k 类缺陷"的 Sigmoid 阈值不在训练中固定为 0.5，而是**在验证集上搜索最优阈值**，测试集只用搜索结果评估一次。
-5. 数据增强仅使用不改变缺陷类别语义的几何/亮度变换（翻转、小角度旋转、亮度抖动）。
+3. 类别不平衡（逐类正样本 247～5150）→ 训练时按类别频率加权 BCE（`pos_weight = 负样本数/正样本数`），
+   论文中给出损失函数的数学表达。
+4. 判定"该图含第 k 类缺陷"的 Sigmoid 阈值不在训练中固定为 0.5，而是**在验证集上逐类搜索最优阈值**（F1 最大），
+   测试集只用搜索结果评估一次。
+5. 数据增强仅使用不改变缺陷类别语义的几何/亮度变换（水平/垂直翻转、±10° 旋转、亮度抖动）。
 
 ## 三、技术路线
 
 | 环节 | 内容 |
 | --- | --- |
-| 数据获取 | hf-mirror 下载 Severstal → RLE 解码为 mask → EDA（缺陷类别分布、面积分布、示例图） |
-| 主模型 | ImageNet 预训练 ResNet18 微调，多标签 4 类输出（复用实验1 训练框架：argparse、种子 42、保存验证最优、每轮打印） |
-| 对比实验 | ① ResNet18 vs ResNet34；② 微调 vs 冻结骨干；③ ViT 对比组（torchvision 自带预训练权重，回应"transformer 是否碾压 CNN"）；④ 传统方法对照：Otsu 阈值分割 + 形态学特征 + 逻辑回归 |
+| 数据获取 | hf-mirror 下载整包 → 只解压 `train.csv` + train/val 图片 → RLE 解码 + EDA |
+| 主模型 | ImageNet 预训练 ResNet18 微调，多标签 4 类输出（复用实验1 训练框架：argparse、种子 42、保存验证最优） |
+| 对比实验 | ① ResNet18 vs ResNet34；② 微调 vs 冻结骨干；③ ViT-B/16 对比组（回应"transformer 是否碾压 CNN"）；④ 传统方法对照：Otsu 阈值分割 + 形态学/统计特征 + 逻辑回归 |
 | 阈值优化 | 在验证集上对每类独立搜索最优判定阈值（F1 最大） |
-| 灵敏度分析 | 最优阈值 ±0.05/±0.10 扰动对 F1/IoU 的影响，检验结论稳定性 |
-| 评价指标 | 逐类 F1、总体 macro-F1、IoU/Dice（若做分割）、混淆矩阵、各类别准确率；论文"模型建立"节给出 BCE、F1、Dice 的符号表与公式 |
+| 灵敏度分析 | 最优阈值 ±0.05/±0.10 扰动对 macro-F1 的影响，检验结论稳定性 |
+| 评价指标 | 逐类 P/R/F1、macro-F1、micro-F1、exact-match 准确率、有无缺陷判定、逐类混淆矩阵、错例图 |
 | 论文 | 按竞赛规范：摘要、问题重述、模型假设、模型建立、模型求解、结果分析、模型评价与改进；最终稿放 `docs/` |
 
-创新点（对应大纲"项目完成质量 25 分"中的创新项）：温度/阈值这类"看似超参实则建模决策"的系统分析、传统 CV 方法与深度模型的同口径对比、ViT vs CNN 在工业小数据上的实证。
+ViT 说明：全局注意力在 1600 宽输入下算力不可接受，ViT 组固定缩放到 **256×1024** 训练，
+与 CNN 组的 1600 宽不同口径，论文「结果分析」中如实说明，作为架构对比的局限。
+
+创新点（对应大纲"项目完成质量 25 分"中的创新项）：阈值这类"看似超参实则建模决策"的系统分析、
+传统 CV 方法与深度模型的同口径对比、ViT vs CNN 在工业小数据上的实证。
 
 ## 四、分工（建模 / 编程 / 写作，人名待组内确定后填写）
 
@@ -48,43 +59,90 @@
 
 约定：三人都要能跑通训练流程并讲清每个环节（互评与答辩都可能被问）；提交遵循 `docs/项目规范.md` 第六节——本目录由 Lucky 直推 main，组员改动走各自分支 + PR。
 
-## 五、时间表（距提交一个月以上）
+## 五、数据获取（节点实测可行）
 
-1. **第 1 周**：数据下载、RLE 解码、EDA、baseline（ResNet18）跑通
-2. **第 2 周**：对比实验、阈值优化、灵敏度分析
-3. **第 3 周**：论文初稿（数模格式）
-4. **第 4 周**：图表打磨、互评修改、汇报准备
-
-## 六、数据获取（待执行）
+整包 2.57GB，走 hf-mirror 单文件 resolve 直链；单连接被限速到约 200KB/s，
+可用 HTTP Range 分块并行加速（一次性脚本不提交，思路：48 块 × 12 并发，`curl -r` 拼接）。
 
 ```bash
-# 节点上执行；hf-mirror 可直连，无需登录
-source ~/venvs/cnn/bin/activate
-python -c "from huggingface_hub import snapshot_repo"  # 先确认 venv 里有 huggingface_hub，没有先找 Lucky
-# 具体下载命令数据到位后补全在此
+# 在 exp4_modeling/ 下执行
+mkdir -p data/severstal_zip
+cd data/severstal_zip
+curl -L -C - --retry 20 --retry-all-errors -o severstal.zip \
+  "https://hf-mirror.com/datasets/rohanath/severstal-steel-detection/resolve/main/Severstal%20Steel%20Defect%20Detection.zip"
+# 只解压原始 Kaggle 标注与图片（跳过整包里的 YOLO 派生目录和测试图）
+mkdir -p ../severstal_kaggle
+unzip -q severstal.zip "severstal-steel-defect-detection/train.csv" \
+  "severstal-steel-defect-detection/train/*" "severstal-steel-defect-detection/val/*" \
+  -x "__MACOSX/*" -d ../severstal_kaggle
 ```
 
-## 七、文件说明（规划）
+解压后结构（`data/` 不进 Git）：
+
+```text
+data/severstal_kaggle/severstal-steel-defect-detection/
+├─ train.csv                  # ImageId / ClassId(1~4) / EncodedPixels(RLE)，仅缺陷行，7095 行
+├─ train/images/              # 训练图片（YOLO 包提供，含全部 12568 张的一部分）
+└─ val/images/                # 其余图片；两个目录合起来正好 12568 张
+```
+
+注意：整包里的 `train/labels`、`val/labels` 是第三方 YOLO 划分的派生标注，本项目**不使用**，
+一律以 `train.csv` 的 RLE 为准、按种子 42 自行划分。
+
+## 六、文件说明
 
 | 文件 | 作用 | 状态 |
 | --- | --- | --- |
-| `README.md` | 本文件：选题方案、分工、进度 | 已建 |
-| `data.py` | 数据下载、RLE 解码、Dataset/DataLoader、数据划分 | 未开始 |
-| `train.py` | 训练入口（argparse 超参数、固定种子 42、保存验证最优） | 未开始 |
-| `evaluate.py` | 测试评估、混淆矩阵、阈值搜索、灵敏度分析、画图 | 未开始 |
-| `classical.py` | 传统方法对照（Otsu + 形态学特征 + 逻辑回归） | 未开始 |
-| `figures/` | EDA 图、训练曲线、混淆矩阵、灵敏度曲线 | 未开始 |
-| `logs/` | 训练日志、配置 JSON、阈值搜索结果 | 未开始 |
-| `checkpoints/` | 模型权重（不进 Git） | 未开始 |
+| `data.py` | RLE 解码、数据审计/EDA（`--eda`）、7:1.5:1.5 划分、多标签 Dataset/DataLoader | 已建 |
+| `train.py` | 训练入口：argparse、种子 42、加权 BCE、bf16 混合精度、保存验证最优、画曲线 | 已建 |
+| `evaluate.py` | 测试评估：验证集逐类阈值搜索、灵敏度分析、测试集一次性评估、混淆矩阵/错例图 | 已建 |
+| `classical.py` | 传统方法对照：Otsu + 形态学/统计特征（19 维）+ 逐类逻辑回归（sklearn） | 已建 |
+| `figures/` | EDA 图、训练曲线、阈值曲线、灵敏度、混淆矩阵、错例图 | 自动生成 |
+| `logs/` | CSV 日志、配置 JSON、测试报告、阈值/灵敏度 CSV | 自动生成 |
+| `checkpoints/` | 模型权重（不进 Git） | 自动生成 |
 
 论文最终稿按 `docs/项目规范.md` 放 `docs/`（命名 `实验4建模论文.docx` 这种）。
 
-## 八、风险与对策
+## 七、运行命令
+
+```bash
+source ~/venvs/cnn/bin/activate
+cd ~/cnn/lucky/lab/exp4_modeling
+
+# 数据审计 + EDA（首次会生成 data/splits.json）
+python data.py --eda
+
+# 五组实验（每组 15 epoch；ViT 缩到 1024 宽、10 epoch）
+python train.py --arch resnet18                                  # 主模型
+python train.py --arch resnet18 --freeze-backbone                # 冻结对比
+python train.py --arch resnet34                                  # 结构对比
+python classical.py                                              # 传统方法对照
+python train.py --arch vit_b_16 --img-width 1024 --batch-size 16 --epochs 10
+
+# 每组训练完做测试集评估（阈值来自验证集搜索）
+python evaluate.py --checkpoint checkpoints/resnet18.pth
+# …… 其余同理，checkpoint 换成 resnet18_frozen / resnet34 / vit_b_16
+```
+
+## 八、结果记录
+
+（2026-12-01 夜队列跑完后回填；以 `logs/*_test.txt` 和 `figures/` 为准。）
+
+| 实验 | 规模/设置 | dev macro-F1@0.5 | test macro-F1（搜索阈值） | 备注 |
+| --- | --- | --- | --- | --- |
+| `resnet18` | 15 ep，1600 宽 | 待填 | 待填 | 主模型 |
+| `resnet18_frozen` | 15 ep，冻结骨干 | 待填 | 待填 | 微调 vs 冻结 |
+| `resnet34` | 15 ep | 待填 | 待填 | 结构对比 |
+| `vit_b_16` | 10 ep，1024 宽 | 待填 | 待填 | 架构对比 |
+| `classical` | Otsu+形态学+LR | 待填 | 待填 | 传统对照 |
+
+## 九、风险与对策
 
 | 风险 | 对策 |
 | --- | --- |
-| test 集无标签 | 内部划分并作为模型假设写明（数模标准操作） |
-| 多标签 + 像素分割都想做 | 主攻多标签分类；分割（Dice）为选做亮点，时间不够即砍 |
-| ViT 预训练权重节点拉不动 | 降级为无预训练 ViT 小模型对比，或改用更大 ResNet 对比 |
-| hf-mirror 数据集结构与预期不符 | 先抽查文件结构再写 data.py；备选 NEU-DET（本机下载 scp 传节点） |
+| 官方 test 无标签 | 内部划分并作为模型假设写明（数模标准操作） |
+| class2 正样本极少（全量 247，验证集 37） | 阈值搜索噪声大，论文中单独说明 class2 的指标波动 |
+| 逐文件下载被 xet 限流 | 改用整包 zip + Range 分块并行（已解决） |
+| ViT 在 1600 宽输入下算力不可承受 | 缩到 1024 宽训练，作为对比组局限写明 |
+| 分割（Dice）时间不够 | 主攻多标签分类，分割为选做，直接砍掉不影响完整性 |
 | 组内进度不同步 | 每周对齐一次；README 记录进度，小步提交 |
