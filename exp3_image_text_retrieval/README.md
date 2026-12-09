@@ -27,7 +27,7 @@ data/
    └─ Flickr_8k.testImages.txt
 ```
 
-获取方式（节点上已存在，其他机器可任选其一）：
+获取方式（数据已随仓库恢复到位；需要重新获取时任选其一）：
 
 ```bash
 # 方式1：GitHub release（jbrownlee/Datasets）
@@ -43,15 +43,10 @@ unzip Flickr8k_text.zip
 
 ## 环境与预训练模型
 
-在 DGX Spark 节点上：
-
-```bash
-source ~/venvs/cnn/bin/activate
-```
-
-共享环境：Python 3.12、torch 2.14.1+cu130、torchvision 0.29.1+cu130、
-matplotlib、tqdm，以及本实验新增的 `transformers 4.57.6`。
-ResNet18 的 `IMAGENET1K_V1` 权重已缓存在 `~/.cache/torch/hub/checkpoints/`。
+本机或自建环境（云节点已收回）：Python 3.12 + torch + torchvision + matplotlib + tqdm，
+以及本实验需要的 `transformers`（用 bert-tiny）。原节点环境是 torch 2.14.1+cu130、
+torchvision 0.29.1+cu130、transformers 4.57.6，版本接近即可。
+ResNet18 的 `IMAGENET1K_V1` 权重首次运行会自动下载到 `~/.cache/torch/hub/checkpoints/`。
 
 文本模型使用官方 tiny BERT：`google/bert_uncased_L-2_H-128_A-2`
 （4.39M 参数，2 层，hidden 128）。已下载到 `data/models/bert-tiny/`，
@@ -104,7 +99,7 @@ cd ../../..
 在 `exp3_image_text_retrieval/` 目录下：
 
 ```bash
-source ~/venvs/cnn/bin/activate
+cd exp3_image_text_retrieval
 
 # 1. 预计算冻结 ResNet18 特征（只需一次）
 python precompute_features.py
@@ -172,6 +167,6 @@ python evaluate.py --checkpoint checkpoints/<实验名>.pth --split test
 ## 复现说明
 
 - 固定随机种子 42（Python、NumPy、PyTorch、CUDA），开启 `cudnn.deterministic`。
-- 数据划分和描述采样由种子决定；同一节点上重跑结果应一致。
+- 数据划分和描述采样由种子决定；同一环境下重跑结果应一致。
 - 数据和模型权重不进 Git；`data/features/`、`data/models/`、`checkpoints/` 需要按上面的命令重新生成/下载。
 - 日志和图表保留在 `logs/`、`figures/`，便于核对报告数字。

@@ -14,14 +14,9 @@
 
 ## 环境
 
-在 DGX Spark 节点上：
-
-```bash
-source ~/venvs/cnn/bin/activate
-```
-
-共享环境已包含 Python 3.12.3、torch 2.14.1+cu130、torchvision 0.29.1+cu130、matplotlib、tqdm。
-GPU 为 NVIDIA GB10，代码会自动选择 CUDA；CPU 仅用于跑通流程。
+本机或自建环境（云节点已收回）：Python 3.12 + torch + torchvision + matplotlib + tqdm。
+原节点环境是 Python 3.12.3、torch 2.14.1+cu130、torchvision 0.29.1+cu130，版本接近即可。
+代码会自动选择 CUDA；CPU 仅用于跑通流程。
 
 ## 文件说明
 
@@ -37,12 +32,10 @@ GPU 为 NVIDIA GB10，代码会自动选择 CUDA；CPU 仅用于跑通流程。
 
 ## 怎么跑
 
-以下命令在 `exp1_image_classification/` 目录下执行。正式训练放到 tmux 里：
+以下命令在 `exp1_image_classification/` 目录下执行：
 
 ```bash
-source ~/venvs/cnn/bin/activate
-cd ~/cnn/lucky/lab/exp1_image_classification
-tmux new -s cnn-lucky
+cd exp1_image_classification
 ```
 
 ### 1. 训练（4 组对比实验）
@@ -126,5 +119,5 @@ GB10 上四组 20 epoch 实测每组 2 分 01 秒～2 分 19 秒，四组训练�
 ## 复现说明
 
 - 固定随机种子 42（Python、NumPy、PyTorch、CUDA），开启 `cudnn.deterministic`。
-- 数据和模型全部在节点本地，重新运行同样的命令即可复现。
+- 数据和模型全部在本机，重新运行同样的命令即可复现。
 - 同一配置重复运行时，结果允许有小的数值波动，以日志为准。

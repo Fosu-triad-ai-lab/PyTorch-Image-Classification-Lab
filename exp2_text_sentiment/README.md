@@ -33,9 +33,9 @@ unzip -j -o glove.6B.zip "glove.6B.100d.txt" -d glove/ && rm glove.6B.zip
 
 ## 环境
 
-在 DGX Spark 节点上 `source ~/venvs/cnn/bin/activate`。
-共享环境已含 Python 3.12.3、torch 2.14.1+cu130、matplotlib、tqdm、numpy，
-本实验**不需要额外安装任何包**。词向量文件约 348MB，加载一次约 20 秒。
+本机或自建环境（云节点已收回）：Python 3.12 + torch + matplotlib + tqdm + numpy，
+本实验**不需要额外安装其他包**。原节点环境是 Python 3.12.3、torch 2.14.1+cu130，版本接近即可。
+词向量文件约 348MB，加载一次约 20 秒。
 
 ## 文件说明
 
@@ -55,7 +55,7 @@ unzip -j -o glove.6B.zip "glove.6B.100d.txt" -d glove/ && rm glove.6B.zip
 在 `exp2_text_sentiment/` 目录下：
 
 ```bash
-source ~/venvs/cnn/bin/activate
+cd exp2_text_sentiment
 
 # 训练（两组对比，各 10 轮，GB10 上每组约 36 秒）
 python train.py --embedding-init random
