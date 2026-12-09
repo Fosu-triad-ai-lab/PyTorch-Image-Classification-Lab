@@ -1,6 +1,6 @@
 # PyTorch 图像分类实验仓库
 
-佛山大学《AI 项目实训》课程仓库，包含 4 个实验。目前实验1、实验2、实验3 的代码、对比实验和报告（md 初稿 + docx/PDF 正式版）已完成；实验4 已立项（图像缺陷预测建模，Severstal 数据集），方案见 `exp4_modeling/README.md`。
+佛山大学《AI 项目实训》课程仓库，包含 4 个实验。实验1、实验2、实验3 的代码、对比实验和报告（md 初稿 + docx/PDF 正式版）已完成；实验4（图像缺陷预测建模，Severstal 数据集）的代码、五组对比实验、论文和答辩材料也已完成，结果见 `exp4_modeling/README.md`「结果记录」。
 
 课程要求原文在 `docs/_AI项目实训_实验大纲.pdf`，代码和文档写法以 `docs/项目规范.md` 为准。
 
@@ -13,34 +13,36 @@ PyTorch-Image-Classification-Lab/
 ├─ README.md                     # 本文件：结构索引 + 使用约定
 ├─ AGENTS.md                     # 给 AI 助手的工作规则
 ├─ .gitignore                    # 不提交的数据、权重、密钥
-├─ docs/                         # 课程资料、项目规范、节点说明、复刻指南、答辩复习、四份实验报告（md 初稿 + docx/PDF 正式版）、md2docx 排版脚本
+├─ docs/                         # 课程资料、项目规范、节点说明（已收回，留档）、复刻指南、答辩复习、四份实验报告/论文（md 初稿 + docx/PDF 正式版）、md2docx 排版脚本
 ├─ exp1_image_classification/    # 实验1：CIFAR-10 图像分类
 ├─ exp2_text_sentiment/          # 实验2：IMDB 文本情感分类
-└─ exp3_image_text_retrieval/    # 实验3：Flickr8k 图文检索
+├─ exp3_image_text_retrieval/    # 实验3：Flickr8k 图文检索
+└─ exp4_modeling/                # 实验4：Severstal 钢板缺陷预测建模（数模论文）
 ```
 
-三个实验文件夹内部结构一致（`README.md` + 代码 + `data/`、`figures/`、`logs/`、`checkpoints/`），模板见下文「实验文件夹的标准结构」；每个文件的作用写在各实验 `README.md` 的「文件说明」表里，`data/` 和 `checkpoints/` 不进 Git。
+四个实验文件夹内部结构一致（`README.md` + 代码 + `data/`、`figures/`、`logs/`、`checkpoints/`），模板见下文「实验文件夹的标准结构」；每个文件的作用写在各实验 `README.md` 的「文件说明」表里，`data/` 和 `checkpoints/` 不进 Git。
 
 ### 文件索引：什么问题读哪个文件
 
 | 文件 | 内容 | 什么时候读 |
 | --- | --- | --- |
-| `AGENTS.md` | AI 助手的工作规则、节点环境、红线 | 让 AI 改代码之前 |
+| `AGENTS.md` | AI 助手的工作规则、训练环境、红线 | 让 AI 改代码之前 |
 | `docs/项目规范.md` | 目录结构、命名、每个实验必须有的东西、Git 最简用法 | 新建实验、写代码之前 |
-| `docs/节点使用说明.md` | SSH 连接、代码同步、传文件、tmux、常见报错 | 要用 DGX 节点训练时 |
+| `docs/节点使用说明.md` | SSH 连接、代码同步、传文件、tmux、常见报错（节点已收回，留作记录） | 查以前怎么用节点时 |
 | `docs/Spark云节点访问与使用手册(华硕).md` | 官方手册：端口、隧道、文件传输、使用红线 | 查节点规则和端口时 |
 | `docs/_AI项目实训_实验大纲.pdf` | 课程要求、实验内容、学时、评分 | 写报告、确认要求时 |
 | `docs/复刻指南.md` | 另外两位同学复刻实验1～4的完整流程 | 准备复刻实验时 |
 | `docs/答辩复习.md` | 实验1～3 答辩概念题、为什么题、必背数字、自查清单 | 答辩前抽背复习时 |
-| `exp4_modeling/README.md` | 实验4 选题方案：Severstal 数据、技术路线、分工、时间表、风险 | 实验4 开工、组内对进度时 |
+| `exp4_modeling/README.md` | 实验4 选题与模型假设、数据获取、运行命令、默认超参数、五组结果记录 | 跑实验4、组内对进度时 |
 | `exp1_image_classification/README.md` | 实验1 的数据集、跑法、超参数、结果记录 | 跑实验1 时 |
 | `exp2_text_sentiment/README.md` | 实验2 的数据下载、跑法、超参数、噪声实验结果 | 跑实验2 时 |
 | `exp3_image_text_retrieval/README.md` | 实验3 的数据审计、模型方案、运行命令、基线结果 | 跑实验3 时 |
 | `docs/实验1报告.md` | 实验1 报告、四组对比结果、错例分析 | 写/改报告时 |
 | `docs/实验2报告.md` | 实验2 报告、词向量对比、噪声实验、错例分析 | 写/改报告时 |
 | `docs/实验3报告.md` | 实验3 报告、对比实验、检索误差分析 | 写/改报告时 |
-| `docs/实验1～3报告.docx / .pdf` | 三份报告的正式排版版（封面 + 目录 + 正文），数字与 md 版一致 | 上交、打印、查报告时 |
-| `docs/实验4建模论文.md` | 实验4 数模论文（初稿推进中，数字以 exp4_modeling/logs 为准） | 写/改实验4论文时 |
+| `docs/实验1报告.docx / .pdf`、`docs/实验2报告.docx / .pdf`、`docs/实验3报告.docx / .pdf` | 三份报告的正式排版版（封面 + 目录 + 正文），数字与 md 版一致 | 上交、打印、查报告时 |
+| `docs/实验4建模论文.md` | 实验4 数模论文定稿（数字以 `exp4_modeling/logs/` 为准） | 写/改实验4论文时 |
+| `docs/实验4建模论文.docx / .pdf` | 实验4 论文的正式排版版（封面 + 目录 + 正文，8 张图已嵌入） | 上交、打印、查论文时 |
 | `docs/实验4答辩须知.md` | 实验4 概念题、为什么题、必背数字、自查清单 | 实验4 答辩前 |
 | `docs/md2docx.py` | md → docx/PDF 排版脚本（封面/目录页码/页脚），用于生成正式版报告 | 生成或重排报告时 |
 | `.gitignore` | 哪些文件不进 Git | 提交前 |
@@ -111,9 +113,9 @@ expX_xxx/
 
 实验1 的运行命令见 `exp1_image_classification/README.md`。其余实验的运行命令写在各实验的 `README.md` 里，不要在这里重复。
 
-- 实验统一在 DGX 云节点上跑：想登节点先找 LXJ，连接和环境激活见 `docs/节点使用说明.md`。
-- 代码同步优先 git：节点上克隆了同一仓库（`~/cnn/lucky/lab`），直接 pull/push；权重、数据集等不进 Git 的文件用 scp/rsync 传，见节点说明第 5 节。
-- 云节点规则以 `docs/Spark云节点访问与使用手册(华硕).md` 第八节为准。
+- 训练环境：DGX 云节点已于 2026-12 收回，现在在本机或自建环境跑——Python 3.12 + torch + torchvision + matplotlib + tqdm；实验4 的传统方法对照额外需要 scikit-learn。原来的节点用法留档在 `docs/节点使用说明.md`。
+- 数据集和权重不进 Git：Lucky 本机已从节点回收前的备份包恢复（每个实验的 `data/`、`checkpoints/`），各备份包里的 `MANIFEST.md` 写了内容清单和放回原位置的方法；换机器时按 `docs/复刻指南.md` 第四节准备数据。
+- 复刻实验时不要拷别人的 `checkpoints/`、`logs/`、`figures/` 当自己的结果，见 `docs/复刻指南.md` 第七节。
 
 ## Git 约定
 

@@ -59,7 +59,7 @@ ViT 说明：全局注意力在 1600 宽输入下算力不可接受，ViT 组固
 
 约定：三人都要能跑通训练流程并讲清每个环节（互评与答辩都可能被问）；提交遵循 `docs/项目规范.md` 第六节——本目录由 Lucky 直推 main，组员改动走各自分支 + PR。
 
-## 五、数据获取（节点实测可行）
+## 五、数据获取（在节点上实测可行，本机同样适用）
 
 整包 2.57GB，走 hf-mirror 单文件 resolve 直链；单连接被限速到约 200KB/s，
 可用 HTTP Range 分块并行加速（一次性脚本不提交，思路：48 块 × 12 并发，`curl -r` 拼接）。
@@ -106,8 +106,7 @@ data/severstal_kaggle/severstal-steel-defect-detection/
 ## 七、运行命令
 
 ```bash
-source ~/venvs/cnn/bin/activate
-cd ~/cnn/lucky/lab/exp4_modeling
+cd exp4_modeling    # 在仓库根目录执行
 
 # 数据审计 + EDA（首次会生成 data/splits.json）
 python data.py --eda
@@ -151,7 +150,7 @@ python evaluate.py --checkpoint checkpoints/resnet18.pth
 | `resnet18_frozen` | 15 ep，冻结骨干 | 0.4359（val@0.5）/ 0.5781（val@搜索阈值） | 0.6000（micro 0.7266） | 比微调低 3.7pp，说明微调必要 |
 | `resnet34` | 15 ep | 0.4880（val@0.5）/ 0.6131（val@搜索阈值） | 0.5921（micro 0.7277） | 容量更大反而低 4.4pp，逐类 F1 0.569/0.351/0.792/0.656 |
 | `vit_b_16` | 10 ep，1024 宽 | 0.2898（val@0.5）/ 0.3937（val@搜索阈值） | 0.3884（micro 0.5256） | 小数据下明显低于 CNN；训练约 43 分钟 |
-| `classical` | Otsu+形态学+LR | 待填 | 0.4547（micro 0.5761） | 传统对照；逐类 F1 0.378/0.368/0.655/0.418 |
+| `classical` | Otsu+形态学+LR | 0.4494（val@搜索阈值，未算 0.5 口径） | 0.4547（micro 0.5761） | 传统对照；逐类 F1 0.378/0.368/0.655/0.418 |
 
 补充（resnet18）：有无缺陷判定 acc 0.8568 / F1 0.8643；阈值灵敏度（val macro-F1）
 -0.10 → 0.5770、-0.05 → 0.5963、+0.05 → 0.4821、+0.10 → 0.4178；训练约 20 分钟。
