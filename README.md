@@ -29,7 +29,8 @@ PyTorch-Image-Classification-Lab/
 | `AGENTS.md` | AI 助手的工作规则、训练环境、红线 | 让 AI 改代码之前 |
 | `docs/项目规范.md` | 目录结构、命名、每个实验必须有的东西、Git 最简用法 | 新建实验、写代码之前 |
 | `docs/节点使用说明.md` | SSH 连接、代码同步、传文件、tmux、常见报错（节点已收回，留作记录） | 查以前怎么用节点时 |
-| `docs/Spark云节点访问与使用手册(华硕).md` | 官方手册：端口、隧道、文件传输、使用红线 | 查节点规则和端口时 |
+| `docs/Spark云节点访问与使用手册(华硕).md` | 官方手册：端口、隧道、文件传输、使用红线（由同目录 PDF 转换，便于阅读） | 查节点规则和端口时 |
+| `docs/Spark云节点访问与使用手册(华硕) - 飞书云文档.pdf` | 上面那份手册的飞书导出原件，留档保留 | 需要核对原文时 |
 | `docs/_AI项目实训_实验大纲.pdf` | 课程要求、实验内容、学时、评分 | 写报告、确认要求时 |
 | `docs/复刻指南.md` | 另外两位同学复刻实验1～4的完整流程 | 准备复刻实验时 |
 | `docs/答辩复习.md` | 实验1～3 答辩概念题、为什么题、必背数字、自查清单 | 答辩前抽背复习时 |
@@ -121,4 +122,5 @@ expX_xxx/
 
 - **Lucky（管理员）**：直接在 `main` 上 commit、push；AI 助手可以随手 commit，别动分支。
 - **其他两人（写权限）**：`main` 受分支保护，不能直接 push——改动走自己的分支 + PR：开分支 → commit → push 分支 → 网页上点 **Compare & pull request** → 群里喊 Lucky 合并。详细步骤见 `docs/项目规范.md` 第六节。
+- **两个远端**：CNB（`cnb.cool/Xiaoxin-Lucky/Fosu-PyTorch-Image-Classification-Lab`，主用）和 GitHub（`Fosu-triad-ai-lab/PyTorch-Image-Classification-Lab`，保留的备份），两边内容同步。
 - 共同约定：每天开工先 `git pull`；一次提交只做一件事，信息写中文短句（如 `实验1：完成数据加载`）；只改自己负责的文件夹；遇到冲突不要 `--force`，停下来问。
