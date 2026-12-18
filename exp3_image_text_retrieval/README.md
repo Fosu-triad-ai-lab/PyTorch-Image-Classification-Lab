@@ -27,7 +27,7 @@ data/
    └─ Flickr_8k.testImages.txt
 ```
 
-获取方式（数据已随仓库恢复到位；需要重新获取时任选其一）：
+获取方式（数据不在 Git 里，Lucky 本机已从备份恢复；需要重新获取时任选其一）：
 
 ```bash
 # 方式1：GitHub release（jbrownlee/Datasets）
@@ -61,7 +61,7 @@ done
 cd ../../..
 ```
 
-共享 venv 缺包时不要自己 `pip install`，在群里找 Lucky 统一安装（同 `docs/复刻指南.md` 第三节）。
+缺包时用 `pip install` 装进自己的环境（见 `docs/复刻指南.md` 第三节）。
 
 ## 模型方案
 

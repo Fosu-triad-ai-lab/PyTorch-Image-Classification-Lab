@@ -89,6 +89,13 @@ data/severstal_kaggle/severstal-steel-defect-detection/
 注意：整包里的 `train/labels`、`val/labels` 是第三方 YOLO 划分的派生标注，本项目**不使用**，
 一律以 `train.csv` 的 RLE 为准、按种子 42 自行划分。
 
+## 环境
+
+本机或自建环境（云节点已收回）：Python 3.12 + torch + torchvision + numpy + Pillow + matplotlib；
+传统方法对照额外需要 scikit-learn（`classical.py` 的逐类逻辑回归用）。
+原节点环境是 Python 3.12.3、torch 2.14.1+cu130、torchvision 0.29.1+cu130（见 `logs/resnet18_config.json`），版本接近即可。
+代码会自动选择 CUDA；CPU 仅用于跑通流程。
+
 ## 六、文件说明
 
 | 文件 | 作用 | 状态 |
@@ -122,6 +129,8 @@ python train.py --arch vit_b_16 --img-width 1024 --batch-size 16 --epochs 10
 python evaluate.py --checkpoint checkpoints/resnet18.pth
 # …… 其余同理，checkpoint 换成 resnet18_frozen / resnet34 / vit_b_16
 ```
+
+显存不够时把 ViT 组的 `--img-width` 再调小（如 512；`--img-width N` 会把图缩放到 256×N），或先跳过 ViT 组。
 
 ## 八、默认超参数
 

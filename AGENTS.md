@@ -29,7 +29,7 @@
 
 ## 训练环境（云节点已收回）
 
-DGX Spark 云节点已于 2026-12 收回。四个实验的代码、结果和报告都在节点回收前跑完并入库，仓库是完整的。现在要重跑或复刻，在本机或自建环境跑：Python 3.12 + torch + torchvision + matplotlib + tqdm，实验4 的传统方法对照额外需要 scikit-learn。
+DGX Spark 云节点已于 2026-12 收回。四个实验的代码、结果和报告都在节点回收前跑完并入库，仓库是完整的。现在要重跑或复刻，在本机或自建环境跑：Python 3.12 + torch + torchvision + matplotlib + tqdm；实验3 额外需要 transformers（加载 bert-tiny）；实验4 的传统方法对照额外需要 scikit-learn。
 
 - 各人自己的电脑配置不同，共享文档里不写本机情况；要在某台本机跑，先问那台机器是什么配置。
 - 文件统一 UTF-8 编码，不要用 GBK。
