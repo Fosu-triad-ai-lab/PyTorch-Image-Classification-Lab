@@ -45,7 +45,7 @@ PyTorch-Image-Classification-Lab/
 | `docs/实验4建模论文.md` | 实验4 数模论文定稿（数字以 `exp4_modeling/logs/` 为准） | 写/改实验4论文时 |
 | `docs/实验4建模论文.docx / .pdf` | 实验4 论文的正式排版版（封面 + 目录 + 正文，9 张图已嵌入） | 上交、打印、查论文时 |
 | `docs/实验4答辩须知.md` | 实验4 概念题、为什么题、必背数字、自查清单 | 实验4 答辩前 |
-| `docs/md2docx.py` | md → docx/PDF 排版脚本（封面/目录页码/页脚），用于生成报告初版；三份实验报告正式版 docx 在 Word 里手工补过封面/摘要/题注，重跑会覆盖，先备份 | 生成或重排报告时 |
+| `docs/md2docx.py` | md → docx/PDF 排版脚本（封面/目录页码/页脚），用于生成报告初版；依赖 python-docx、LibreOffice（`soffice`）、poppler（`pdfinfo`/`pdftotext`），安装见 `docs/复刻指南.md` 第三节；三份实验报告正式版 docx 在 Word 里手工补过封面/摘要/题注，重跑会覆盖，先备份 | 生成或重排报告时 |
 | `.gitignore` | 哪些文件不进 Git | 提交前 |
 
 ## 实验文件夹的标准结构（建好后）
@@ -117,6 +117,7 @@ expX_xxx/
 - 训练环境：DGX 云节点已于 2026-12 收回，现在在本机或自建环境跑——Python 3.12 + torch + torchvision + matplotlib + tqdm；实验3 额外需要 transformers（加载 bert-tiny）；实验4 的传统方法对照额外需要 scikit-learn。原来的节点用法留档在 `docs/节点使用说明.md`。
 - 数据集和权重不进 Git：Lucky 本机已从节点回收前的备份包恢复（每个实验的 `data/`、`checkpoints/`），各备份包里的 `MANIFEST.md` 写了内容清单和放回原位置的方法；换机器时按 `docs/复刻指南.md` 第四节准备数据。
 - 复刻实验时不要拷别人的 `checkpoints/`、`logs/`、`figures/` 当自己的结果，见 `docs/复刻指南.md` 第七节。
+- 重新生成报告 docx/PDF 用 `docs/md2docx.py`，需要 Python 的 `python-docx`、LibreOffice（`soffice`）和 poppler（`pdfinfo`、`pdftotext`），安装与用法见 `docs/复刻指南.md` 第三节。
 
 ## Git 约定
 

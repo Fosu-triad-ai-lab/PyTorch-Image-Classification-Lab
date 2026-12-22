@@ -4,6 +4,10 @@
     python docs/md2docx.py docs/实验4建模论文.md
 产物：同名 .docx 和 .pdf（LibreOffice 转换）。
 
+依赖（都要能在 PATH 里直接调用，安装与自检见 docs/复刻指南.md 第三节）：
+    Python 3 + python-docx；LibreOffice（soffice）；poppler（pdfinfo、pdftotext）；中文字体。
+    分页、目录页码随 LibreOffice 版本和中文字体变化，重跑结果可能与仓库现版不同。
+
 注意：docs/ 下三份实验报告（实验1～3）的正式版 docx 在 Word 里手工补过封面信息、
 摘要、关键词和表图题注，重跑本脚本会覆盖同名 docx/PDF，运行前先备份。
 
