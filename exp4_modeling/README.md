@@ -89,7 +89,7 @@ data/severstal_kaggle/severstal-steel-defect-detection/
 注意：整包里的 `train/labels`、`val/labels` 是第三方 YOLO 划分的派生标注，本项目**不使用**，
 一律以 `train.csv` 的 RLE 为准、按种子 42 自行划分。
 
-## 环境
+## 五附、环境
 
 本机或自建环境（云节点已收回）：Python 3.12 + torch + torchvision + numpy + Pillow + matplotlib；
 传统方法对照额外需要 scikit-learn（`classical.py` 的逐类逻辑回归用）。
