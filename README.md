@@ -114,7 +114,7 @@ expX_xxx/
 
 实验1 的运行命令见 `exp1_image_classification/README.md`。其余实验的运行命令写在各实验的 `README.md` 里，不要在这里重复。
 
-- 训练环境：DGX 云节点已于 2026-12 收回，现在在本机或自建环境跑——Python 3.12 + torch + torchvision + matplotlib + tqdm；实验3 额外需要 transformers（加载 bert-tiny）；实验4 的传统方法对照额外需要 scikit-learn。原来的节点用法留档在 `docs/节点使用说明.md`。
+- 训练环境：云节点（华硕 Ascent GX10 实机，GB10 平台）已于 2026-12 收回，现在在本机或自建环境跑——Python 3.12 + torch + torchvision + matplotlib + tqdm；实验3 额外需要 transformers（加载 bert-tiny）；实验4 的传统方法对照额外需要 scikit-learn。原来的节点用法留档在 `docs/节点使用说明.md`。
 - 数据集和权重不进 Git：Lucky 本机已从节点回收前的备份包恢复（每个实验的 `data/`、`checkpoints/`），各备份包里的 `MANIFEST.md` 写了内容清单和放回原位置的方法；换机器时按 `docs/复刻指南.md` 第四节准备数据。
 - 复刻实验时不要拷别人的 `checkpoints/`、`logs/`、`figures/` 当自己的结果，见 `docs/复刻指南.md` 第七节。
 - 重新生成报告 docx/PDF 用 `docs/md2docx.py`，需要 Python 的 `python-docx`、LibreOffice（`soffice`）和 poppler（`pdfinfo`、`pdftotext`），安装与用法见 `docs/复刻指南.md` 第三节。
